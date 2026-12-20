@@ -1,10 +1,11 @@
 # MIRROR of the live DigitalOcean App Platform spec for app raincloud-site
-# (id f5de17d3-15e9-4148-a201-ae3090289c7f), exported 2026-11-01. Secrets/env values stripped.
+# (id f5de17d3-15e9-4148-a201-ae3090289c7f). Secrets/env values stripped.
 # Reference only. NEVER apply this file to the live app (doctl apps update --spec / API / dashboard)
 # without first diffing it against the live spec: an unchecked copy can wipe the rncld.com
 # domains and the 301 redirects. Make ingress/domain changes on the live app, then re-export here.
-# The www host rule and the /about.html and retired-stub 301s were added in git after the
-# 2026-11-01 export. Pushing main does not apply them. Diff against the live spec, then update.
+# Pushing main does not apply ingress. After this restore merges, update the live spec so
+# restored Adaptive GTM Intelligence pages are no longer 301'd away, while keeping www and
+# /blog/* redirects.
 name: raincloud-site
 static_sites:
 - name: raincloud-site-raincloud-site
@@ -24,10 +25,296 @@ alerts:
 - rule: DOMAIN_FAILED
 ingress:
   rules:
-  # Whole-host 301. No path match, so this does not collide with the catch-all prefix "/".
-  # uri is omitted so the request path is kept. scheme https sends the Location to https://rncld.com.
-  # This rule is first: the path rules below do not set a host, and a www request that matched
-  # one of them would 301 to https://www and then need a second hop.
+  # Blog moved to GTM School. Specific post maps first, then the /blog prefix.
+  - match:
+      path:
+        prefix: /blog/add-value-not-more-activity.html
+    redirect:
+      uri: /gtm-school/add-value-not-more-activity/
+      authority: b2bcheatcode.com
+      scheme: https
+      redirect_code: 301
+  - match:
+      path:
+        prefix: /blog/bofu-content-that-moves-deals.html
+    redirect:
+      uri: /gtm-school/content-that-moves-a-live-deal/
+      authority: b2bcheatcode.com
+      scheme: https
+      redirect_code: 301
+  - match:
+      path:
+        prefix: /blog/burning-your-market-with-outbound.html
+    redirect:
+      uri: /gtm-school/cold-outreach-unknown-vendor/
+      authority: b2bcheatcode.com
+      scheme: https
+      redirect_code: 301
+  - match:
+      path:
+        prefix: /blog/cold-outreach-unknown-vendor.html
+    redirect:
+      uri: /gtm-school/cold-outreach-unknown-vendor/
+      authority: b2bcheatcode.com
+      scheme: https
+      redirect_code: 301
+  - match:
+      path:
+        prefix: /blog/complaints-arent-demand.html
+    redirect:
+      uri: /gtm-school/complaints-arent-demand/
+      authority: b2bcheatcode.com
+      scheme: https
+      redirect_code: 301
+  - match:
+      path:
+        prefix: /blog/customer-retention-beyond-software.html
+    redirect:
+      uri: /gtm-school/customer-retention-beyond-software/
+      authority: b2bcheatcode.com
+      scheme: https
+      redirect_code: 301
+  - match:
+      path:
+        prefix: /blog/define-icp-stop-selling-features.html
+    redirect:
+      uri: /gtm-school/define-icp-stop-selling-features/
+      authority: b2bcheatcode.com
+      scheme: https
+      redirect_code: 301
+  - match:
+      path:
+        prefix: /blog/enable-every-buying-committee-stakeholder.html
+    redirect:
+      uri: /gtm-school/enable-every-buying-committee-stakeholder/
+      authority: b2bcheatcode.com
+      scheme: https
+      redirect_code: 301
+  - match:
+      path:
+        prefix: /blog/find-a-salesperson-through-your-network.html
+    redirect:
+      uri: /gtm-school/find-a-salesperson-through-your-network/
+      authority: b2bcheatcode.com
+      scheme: https
+      redirect_code: 301
+  - match:
+      path:
+        prefix: /blog/first-sales-hire-not-working.html
+    redirect:
+      uri: /gtm-school/first-sales-hire-not-working/
+      authority: b2bcheatcode.com
+      scheme: https
+      redirect_code: 301
+  - match:
+      path:
+        prefix: /blog/forecast-accuracy.html
+    redirect:
+      uri: /gtm-school/sales-forecast-accuracy/
+      authority: b2bcheatcode.com
+      scheme: https
+      redirect_code: 301
+  - match:
+      path:
+        prefix: /blog/founder-story-sales-handoff.html
+    redirect:
+      uri: /gtm-school/founder-story-sales-handoff/
+      authority: b2bcheatcode.com
+      scheme: https
+      redirect_code: 301
+  - match:
+      path:
+        prefix: /blog/fractional-cro-cost.html
+    redirect:
+      uri: /gtm-school/what-does-a-fractional-cro-do/
+      authority: b2bcheatcode.com
+      scheme: https
+      redirect_code: 301
+  - match:
+      path:
+        prefix: /blog/gtm-audit-checklist.html
+    redirect:
+      uri: /gtm-school/sales-funnel-audit-checklist/
+      authority: b2bcheatcode.com
+      scheme: https
+      redirect_code: 301
+  - match:
+      path:
+        prefix: /blog/how-to-get-out-of-founder-led-sales.html
+    redirect:
+      uri: /gtm-school/how-to-get-out-of-founder-led-sales/
+      authority: b2bcheatcode.com
+      scheme: https
+      redirect_code: 301
+  - match:
+      path:
+        prefix: /blog/how-to-run-discovery-with-technical-buyers.html
+    redirect:
+      uri: /gtm-school/selling-to-technical-buyers/
+      authority: b2bcheatcode.com
+      scheme: https
+      redirect_code: 301
+  - match:
+      path:
+        prefix: /blog/keep-referral-network-producing.html
+    redirect:
+      uri: /gtm-school/b2b-referrals/
+      authority: b2bcheatcode.com
+      scheme: https
+      redirect_code: 301
+  - match:
+      path:
+        prefix: /blog/new-decision-maker-mid-deal.html
+    redirect:
+      uri: /gtm-school/new-decision-maker-mid-deal/
+      authority: b2bcheatcode.com
+      scheme: https
+      redirect_code: 301
+  - match:
+      path:
+        prefix: /blog/no-compelling-event-painful-workaround.html
+    redirect:
+      uri: /gtm-school/no-compelling-event/
+      authority: b2bcheatcode.com
+      scheme: https
+      redirect_code: 301
+  - match:
+      path:
+        prefix: /blog/outbound-reply-rates-2026.html
+    redirect:
+      uri: /gtm-school/outbound-reply-rates-2026/
+      authority: b2bcheatcode.com
+      scheme: https
+      redirect_code: 301
+  - match:
+      path:
+        prefix: /blog/questions-to-ask-a-fractional-cro.html
+    redirect:
+      uri: /gtm-school/questions-to-ask-a-fractional-cro/
+      authority: b2bcheatcode.com
+      scheme: https
+      redirect_code: 301
+  - match:
+      path:
+        prefix: /blog/reset-expectations-longer-sales-cycles.html
+    redirect:
+      uri: /gtm-school/reset-expectations-longer-sales-cycles/
+      authority: b2bcheatcode.com
+      scheme: https
+      redirect_code: 301
+  - match:
+      path:
+        prefix: /blog/sales-message-consistency.html
+    redirect:
+      uri: /gtm-school/sales-message-consistency/
+      authority: b2bcheatcode.com
+      scheme: https
+      redirect_code: 301
+  - match:
+      path:
+        prefix: /blog/selling-to-technical-buyers.html
+    redirect:
+      uri: /gtm-school/selling-to-technical-buyers/
+      authority: b2bcheatcode.com
+      scheme: https
+      redirect_code: 301
+  - match:
+      path:
+        prefix: /blog/stop-hunting-commissions.html
+    redirect:
+      uri: /gtm-school/commission-breath/
+      authority: b2bcheatcode.com
+      scheme: https
+      redirect_code: 301
+  - match:
+      path:
+        prefix: /blog/what-does-a-fractional-cro-do.html
+    redirect:
+      uri: /gtm-school/what-does-a-fractional-cro-do/
+      authority: b2bcheatcode.com
+      scheme: https
+      redirect_code: 301
+  - match:
+      path:
+        prefix: /blog/which-buyer-signals-matter.html
+    redirect:
+      uri: /gtm-school/which-buyer-signals-matter/
+      authority: b2bcheatcode.com
+      scheme: https
+      redirect_code: 301
+  - match:
+      path:
+        prefix: /blog/which-founder-should-own-sales.html
+    redirect:
+      uri: /gtm-school/which-founder-should-own-sales/
+      authority: b2bcheatcode.com
+      scheme: https
+      redirect_code: 301
+  - match:
+      path:
+        prefix: /blog/why-deals-die-after-the-yes.html
+    redirect:
+      uri: /gtm-school/why-deals-die-after-the-yes/
+      authority: b2bcheatcode.com
+      scheme: https
+      redirect_code: 301
+  - match:
+      path:
+        prefix: /blog/why-gtm-builds-fail.html
+    redirect:
+      uri: /gtm-school/why-gtm-builds-fail/
+      authority: b2bcheatcode.com
+      scheme: https
+      redirect_code: 301
+  - match:
+      path:
+        prefix: /blog/why-is-our-outbound-not-working.html
+    redirect:
+      uri: /gtm-school/
+      authority: b2bcheatcode.com
+      scheme: https
+      redirect_code: 301
+  - match:
+      path:
+        prefix: /blog/claudeforce-for-hubspot.html
+    redirect:
+      uri: /blog/claudeforce-for-hubspot/
+      authority: www.withants.com
+      scheme: https
+      redirect_code: 301
+  - match:
+      path:
+        prefix: /blog/the-480-call-problem.html
+    redirect:
+      uri: /gtm-school/outbound-reply-rates-2026/
+      authority: b2bcheatcode.com
+      scheme: https
+      redirect_code: 301
+  - match:
+      path:
+        prefix: /blog/why-your-battlecards-cost-you-deals.html
+    redirect:
+      uri: /gtm-school/content-that-moves-a-live-deal/
+      authority: b2bcheatcode.com
+      scheme: https
+      redirect_code: 301
+  - match:
+      path:
+        prefix: /blog/scoreboard-vs-game-film.html
+    redirect:
+      uri: /gtm-school/why-gtm-builds-fail/
+      authority: b2bcheatcode.com
+      scheme: https
+      redirect_code: 301
+  - match:
+      path:
+        prefix: /blog
+    redirect:
+      uri: /gtm-school/
+      authority: b2bcheatcode.com
+      scheme: https
+      redirect_code: 301
+  # Whole-host 301. uri omitted so the request path is kept.
   - match:
       authority:
         exact: www.rncld.com
@@ -35,39 +322,10 @@ ingress:
       authority: rncld.com
       scheme: https
       redirect_code: 301
-  - match:
-      path:
-        prefix: /vs
-    redirect:
-      uri: /
-      redirect_code: 301
-  - match:
-      path:
-        prefix: /solutions
-    redirect:
-      uri: /
-      redirect_code: 301
-  - match:
-      path:
-        prefix: /lp
-    redirect:
-      uri: /
-      redirect_code: 301
+  # Pages that did not exist on the March 2026 Adaptive GTM Intelligence site.
   - match:
       path:
         prefix: /what.html
-    redirect:
-      uri: /
-      redirect_code: 301
-  - match:
-      path:
-        prefix: /how-it-works.html
-    redirect:
-      uri: /
-      redirect_code: 301
-  - match:
-      path:
-        prefix: /landscape.html
     redirect:
       uri: /
       redirect_code: 301
@@ -77,49 +335,127 @@ ingress:
     redirect:
       uri: /
       redirect_code: 301
+  # Prefix /about/ only. A /about prefix would also catch /about.html.
   - match:
       path:
-        prefix: /roi.html
+        prefix: /about/
     redirect:
-      uri: /gtm-autopsy/
+      uri: /about.html
+      redirect_code: 301
+  # Current advisory-era URLs. After this restore they are retired stubs.
+  - match:
+      path:
+        prefix: /scorecard
+    redirect:
+      uri: /audit.html
       redirect_code: 301
   - match:
       path:
-        prefix: /blog/the-480-call-problem.html
+        prefix: /standing-hour
     redirect:
-      uri: /blog/outbound-reply-rates-2026.html
+      uri: /
       redirect_code: 301
   - match:
       path:
-        prefix: /blog/why-your-battlecards-cost-you-deals.html
+        prefix: /gtm-autopsy
     redirect:
-      uri: /blog/bofu-content-that-moves-deals.html
+      uri: /audit.html
       redirect_code: 301
   - match:
       path:
-        prefix: /blog/scoreboard-vs-game-film.html
+        prefix: /autopsy
     redirect:
-      uri: /blog/why-gtm-builds-fail.html
+      uri: /audit.html
       redirect_code: 301
   - match:
       path:
-        prefix: /audit.html
+        prefix: /teardown
     redirect:
-      uri: /gtm-autopsy/
+      uri: /audit.html
       redirect_code: 301
   - match:
       path:
-        prefix: /about.html
+        prefix: /15minutepipelineteardown
     redirect:
-      uri: /about/
+      uri: /audit.html
       redirect_code: 301
-  # The 40-Point Outside Audit is the content of the 20 Minute Teardown.
-  # prefix matches both /outside-audit and /outside-audit/.
   - match:
       path:
         prefix: /outside-audit
     redirect:
-      uri: /15minutepipelineteardown/
+      uri: /audit.html
+      redirect_code: 301
+  - match:
+      path:
+        prefix: /gtm-consulting
+    redirect:
+      uri: /
+      redirect_code: 301
+  - match:
+      path:
+        prefix: /program
+    redirect:
+      uri: /
+      redirect_code: 301
+  - match:
+      path:
+        prefix: /pricing
+    redirect:
+      uri: /
+      redirect_code: 301
+  - match:
+      path:
+        prefix: /faq
+    redirect:
+      uri: /
+      redirect_code: 301
+  - match:
+      path:
+        prefix: /ai-readiness
+    redirect:
+      uri: /
+      redirect_code: 301
+  - match:
+      path:
+        prefix: /fractional-cro
+    redirect:
+      uri: /
+      redirect_code: 301
+  - match:
+      path:
+        prefix: /fractional-sales-leader
+    redirect:
+      uri: /
+      redirect_code: 301
+  - match:
+      path:
+        prefix: /compare
+    redirect:
+      uri: /landscape.html
+      redirect_code: 301
+  - match:
+      path:
+        prefix: /problems
+    redirect:
+      uri: /
+      redirect_code: 301
+  - match:
+      path:
+        prefix: /resources
+    redirect:
+      uri: /
+      redirect_code: 301
+  - match:
+      path:
+        prefix: /videos
+    redirect:
+      uri: /
+      redirect_code: 301
+  - match:
+      path:
+        prefix: /demand-generation.html
+    redirect:
+      uri: /
       redirect_code: 301
   - match:
       path:
@@ -144,12 +480,6 @@ ingress:
       uri: /
       authority: www.friendlyghostwriter.com
       scheme: https
-      redirect_code: 301
-  - match:
-      path:
-        prefix: /demand-generation.html
-    redirect:
-      uri: /gtm-consulting.html
       redirect_code: 301
   - match:
       path:

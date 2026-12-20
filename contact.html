@@ -10,14 +10,9 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-041BP5G4HF');
-
-
-
   </script>
   <title>Contact — RAINCLOUD</title>
-  <meta name="description" content="Write to Colin Dowling, or book the 20 Minute Teardown. Twenty minutes, free, and you keep the scorecard whether we work together or not.">
-  <link rel="canonical" href="https://rncld.com/contact.html">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="description" content="Book a GTM Intelligence Audit with RAINCLOUD. 60-minute session showing the competitive patterns you've been missing.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -278,113 +273,7 @@ footer { border-top: 1px solid var(--border-subtle); padding: 40px 0; }
       min-width: 100%;
       height: 660px;
     }
-
-    /* CONTACT FORM (alongside Calendly) */
-    .contact-form-section {
-      background: var(--bg-secondary);
-      padding: clamp(64px, 9vh, 110px) 0;
-      border-top: 1px solid var(--border-subtle);
-    }
-    .contact-form-section .form-header {
-      margin-bottom: 40px; max-width: 640px;
-    }
-    .contact-form-section .form-header .label { margin-bottom: 14px; }
-    .contact-form-section .form-header h2 {
-      margin-bottom: 14px; font-weight: 200;
-      font-size: clamp(1.7rem, 3vw, 2.4rem); letter-spacing: -0.02em;
-    }
-    .contact-form-section .form-header p {
-      font-size: 1rem; color: var(--text-secondary); line-height: 1.7;
-    }
-
-    .contact-msg-form { max-width: 600px; }
-    .cf-row { margin-bottom: 18px; position: relative; }
-    .cf-row label {
-      display: block; font-size: 0.7rem; letter-spacing: 0.1em;
-      text-transform: uppercase; color: var(--text-tertiary);
-      margin-bottom: 8px; font-weight: 500;
-    }
-    .cf-row input,
-    .cf-row textarea {
-      width: 100%; padding: 13px 16px; background: var(--bg-primary);
-      border: 1px solid var(--border-medium); color: var(--text-primary);
-      font-family: var(--font-body); font-size: 0.95rem;
-      border-radius: 4px; transition: all 0.25s ease; outline: none;
-      font-weight: 400;
-    }
-    .cf-row textarea {
-      resize: vertical; min-height: 140px; line-height: 1.55;
-    }
-    .cf-row input:focus,
-    .cf-row textarea:focus {
-      border-color: var(--accent-blue);
-      box-shadow: 0 0 0 3px rgba(74, 158, 191, 0.12);
-    }
-    .cf-row input::placeholder, .cf-row textarea::placeholder {
-      color: var(--text-tertiary);
-    }
-    .cf-row select {
-      width: 100%; padding: 13px 16px; background: var(--bg-primary);
-      border: 1px solid var(--border-medium); color: var(--text-primary);
-      font-family: var(--font-body); font-size: 0.95rem;
-      border-radius: 4px; transition: all 0.25s ease; outline: none;
-      font-weight: 400; cursor: pointer;
-      appearance: none; -webkit-appearance: none; -moz-appearance: none;
-      background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%235A5A5A' stroke-width='1.5'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5'/%3E%3C/svg%3E");
-      background-repeat: no-repeat; background-position: right 16px center;
-      padding-right: 44px;
-    }
-    .cf-row select:focus {
-      border-color: var(--accent-blue);
-      box-shadow: 0 0 0 3px rgba(74, 158, 191, 0.12);
-    }
-    .cf-row select:invalid { color: var(--text-tertiary); }
-    .cf-row select option { background: var(--bg-secondary); color: var(--text-primary); }
-    .cf-row input[aria-invalid="true"] {
-      border-color: var(--accent-red);
-      box-shadow: 0 0 0 3px rgba(191, 74, 74, 0.12);
-    }
-    .cf-field-error {
-      margin: -6px 0 18px; font-size: 0.82rem; color: var(--accent-red); line-height: 1.5;
-    }
-    .cf-field-error:empty {
-      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
-    }
-    .cf-hint { margin-top: 7px; font-size: 0.74rem; color: var(--text-tertiary); line-height: 1.5; }
-    .cf-submit {
-      margin-top: 8px; padding: 16px 32px;
-      background: var(--text-primary); color: var(--bg-primary);
-      border: 1px solid var(--text-primary);
-      font-family: var(--font-heading); font-size: 0.78rem; font-weight: 500;
-      letter-spacing: 0.12em; text-transform: uppercase;
-      cursor: pointer; transition: all 0.3s ease;
-      display: inline-flex; align-items: center; gap: 10px;
-    }
-    .cf-submit:hover { background: var(--accent-blue); border-color: var(--accent-blue); color: var(--text-primary); }
-    .cf-submit:disabled { opacity: 0.5; cursor: not-allowed; }
-    .cf-submit svg { transition: transform 0.3s ease; }
-    .cf-submit:hover svg { transform: translateX(3px); }
-    .cf-error {
-      display: none; margin-top: 14px; font-size: 0.82rem;
-      color: var(--accent-red); padding: 10px 14px;
-      background: rgba(191,74,74,0.08);
-      border-left: 2px solid var(--accent-red); border-radius: 2px;
-    }
-    .cf-error.active { display: block; }
-    .cf-success {
-      display: none; padding: 32px 28px; max-width: 600px;
-      border: 1px solid rgba(74, 200, 120, 0.25);
-      background: rgba(74, 200, 120, 0.04);
-      border-radius: 4px;
-    }
-    .cf-success.active { display: block; }
-    .cf-success h3 {
-      font-size: 1.15rem; color: var(--accent-green);
-      margin-bottom: 10px; font-weight: 400;
-    }
-    .cf-success p { font-size: 0.92rem; color: var(--text-secondary); line-height: 1.65; }
-
+  
     .has-dropdown{position:relative}
     .dropdown{display:none;position:absolute;top:100%;left:0;background:var(--bg-secondary);border:1px solid rgba(255,255,255,.08);border-radius:4px;padding:8px 0;min-width:200px;z-index:200;list-style:none;margin:0;padding-top:8px}
     .dropdown li{padding:0}
@@ -394,67 +283,54 @@ footer { border-top: 1px solid var(--border-subtle); padding: 40px 0; }
     @media(max-width:768px){
       .dropdown{position:static;display:none;background:transparent;border:none;padding:0 0 0 16px;min-width:0;margin:4px 0}
       .dropdown li a{padding:6px 0;font-size:.8rem}
-      .nav-links.open .has-dropdown.expanded > .dropdown{display:block}
+      .has-dropdown:hover .dropdown,.nav-links.open .has-dropdown .dropdown{display:block}
     }
 
   </style>
   <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
   <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
-
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="RAINCLOUD">
-  <meta property="og:title" content="Contact — RAINCLOUD">
-  <meta property="og:description" content="Write to Colin Dowling, or book the 20 Minute Teardown. Twenty minutes, free, and you keep the scorecard whether we work together or not.">
-  <meta property="og:url" content="https://rncld.com/contact.html">
-  <meta property="og:image" content="https://rncld.com/assets/founder-headshot.jpg">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Contact — RAINCLOUD">
-  <meta name="twitter:description" content="Write to Colin Dowling, or book the 20 Minute Teardown. Twenty minutes, free, and you keep the scorecard whether we work together or not.">
-  <meta name="twitter:image" content="https://rncld.com/assets/founder-headshot.jpg">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "RAINCLOUD",
-    "url": "https://rncld.com/",
-    "email": "colin@rncld.com",
-    "description": "RAINCLOUD — a standing hour with an operator who has built the motion. Six clients at a time. Colin Dowling.",
-    "founder": { "@type": "Person", "name": "Colin Dowling" }
-  }
-  </script>
-  <link rel="stylesheet" href="/assets/site-nav.css">
-  <style id="rc-global">
-    nav .nav-links a[aria-current="page"]{color:var(--text-primary);}
-    footer.sf .sf-also{margin-top:14px;font-size:.72rem;line-height:1.6;color:var(--text-tertiary);max-width:300px;}
-    footer.sf .sf-also a{color:var(--text-secondary);border-bottom:1px solid var(--border-subtle);}
-    footer.sf .sf-also a:hover{color:var(--text-primary);}
-  </style>
-  <style>.what-to-expect ul{list-style:none;padding-left:0}</style>
-  <script src="/assets/track.js" defer></script>
-  <script src="/assets/site-nav.js" defer></script>
 </head>
-<body data-page-template="contact" data-cluster="offer" data-persona="">
-  <!-- NAV -->
-  <nav id="nav" class="scrolled">
-  <div class="container nav-inner">
-    <a href="/" class="nav-logo">RAIN<em>CLOUD</em></a>
-    <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
-      <span></span><span></span><span></span>
-    </button>
-    <ul class="nav-links" id="navLinks">
-      <li><a href="/scorecard/">The Scorecard</a></li>
-      <li><a href="/standing-hour/">The Standing Hour</a></li>
-      <li><a href="/blog/">Articles</a></li>
-      <li><a href="/about/">About</a></li>
-      <li class="nav-cta-item"><a href="https://calendly.com/30minutechat/20-minute-go-to-market-w-colin?utm_source=rncld&amp;utm_medium=site&amp;utm_campaign=contact&amp;utm_content=nav" class="nav-cta" target="_blank" rel="noopener" data-cta="nav" data-track="book_call" data-cta-id="book_call-nav" data-cta-position="nav" data-cluster="offer" data-persona="">Book the 20 Minute Teardown</a></li>
-    </ul>
-  </div>
-</nav>
+<body>
+
+    <nav id="nav" class="scrolled">
+    <div class="container nav-inner">
+      <a href="/" class="nav-logo">RAIN<em>CLOUD</em></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="/#problem">What</a></li>
+        <li class="has-dropdown"><a href="/audit.html">How</a>
+          <ul class="dropdown">
+            <li><a href="/audit.html">Intelligence Audit</a></li>
+            <li><a href="/how-it-works.html">How It Works</a></li>
+          </ul>
+        </li>
+        <li class="has-dropdown"><a href="/#solution">Solutions</a>
+          <ul class="dropdown">
+            <li><a href="/solutions/cro.html">For the CRO</a></li>
+            <li><a href="/solutions/ceo.html">For the CEO</a></li>
+            <li><a href="/solutions/cfo.html">For the CFO</a></li>
+            <li><a href="/solutions/sales-director.html">For Sales Directors</a></li>
+            <li><a href="/solutions/pmm.html">For PMM &amp; Enablement</a></li>
+            <li><a href="/solutions/revops.html">For RevOps</a></li>
+            <li><a href="/solutions/training.html">For Sales Training</a></li>
+          </ul>
+        </li>
+        <li class="has-dropdown"><a href="/blog/">Resources</a>
+          <ul class="dropdown">
+            <li><a href="/blog/">Articles</a></li>
+            <li><a href="/roi.html">ROI Calculator</a></li>
+            <li><a href="/about.html">Founder</a></li>
+          </ul>
+        </li>
+        <li><a href="/contact.html" class="nav-cta">Contact</a></li>
+      </ul>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
 
   <section class="contact-hero">
     <div class="container">
-      <h1>Write to me, or book the call.</h1>
-      <p>Most people book the 20 Minute Teardown below. If you&rsquo;d rather write first, the form further down comes straight to me, and I reply personally within one business day.</p>
+      <h1>Let's talk.</h1>
+      <p>Book a 30-minute call to discuss your competitive landscape and see if RAINCLOUD is the right fit. No pitch deck — just an honest conversation about what's happening in your deals.</p>
     </div>
   </section>
 
@@ -465,7 +341,7 @@ footer { border-top: 1px solid var(--border-subtle); padding: 40px 0; }
           <h3>Get in Touch</h3>
           <div class="contact-detail">
             <div class="label">Email</div>
-            <a href="mailto:colin@rncld.com">colin@rncld.com</a>
+            <a href="/cdn-cgi/l/email-protection#94fcf1f8f8fbd4e6faf7f8f0baf7fbf9"><span class="__cf_email__" data-cfemail="98f0fdf4f4f7d8eaf6fbf4fcb6fbf7f5">[email&#160;protected]</span></a>
           </div>
           <div class="contact-detail">
             <div class="label">Website</div>
@@ -479,277 +355,61 @@ footer { border-top: 1px solid var(--border-subtle); padding: 40px 0; }
           <div class="what-to-expect">
             <h3>What to Expect</h3>
             <ul>
-              <li>The 20 Minute Teardown, with me</li>
-              <li>Forty of the hundred points, scored from the outside</li>
-              <li>Two or three things to go and do</li>
-              <li>If you aren&rsquo;t, I&rsquo;ll say so on the call</li>
-              <li>No pitch</li>
+              <li>30-minute discovery call</li>
+              <li>We'll discuss your current competitive landscape</li>
+              <li>Review your call recording and CRM setup</li>
+              <li>Identify the biggest intelligence gaps</li>
+              <li>Outline what an Intelligence Audit would uncover</li>
+              <li>No contracts, no pressure</li>
             </ul>
           </div>
         </div>
 
         <div class="calendly-wrapper">
-          <div class="calendly-inline-widget" data-url="https://calendly.com/30minutechat/20-minute-go-to-market-w-colin?hide_event_type_details=1&amp;hide_gdpr_banner=1&amp;background_color=111111&amp;text_color=f0ede8&amp;primary_color=4a9ebf&amp;utm_source=rncld&amp;utm_medium=site&amp;utm_campaign=contact&amp;utm_content=embed"></div>
+          <div class="calendly-inline-widget" data-url="https://calendly.com/30minutechat/30min?hide_event_type_details=1&hide_gdpr_banner=1&background_color=111111&text_color=f0ede8&primary_color=4a9ebf"></div>
         </div>
       </div>
 
+      <div style="margin-top: 48px; padding: 32px; background: var(--bg-secondary); border: 1px solid rgba(255,255,255,0.06); border-radius: 4px; text-align: center;">
+        <p style="font-size: 0.95rem; color: var(--text-secondary); margin-bottom: 8px;">Prefer email? Reach Colin directly:</p>
+        <a href="/cdn-cgi/l/email-protection#e68e838a8a89a69488858a82c885898b" style="font-family: var(--font-heading); font-size: 1.2rem; color: var(--accent-blue); text-decoration: none; letter-spacing: 0.03em;"><span class="__cf_email__" data-cfemail="2c44494040436c5e424f4048024f4341">[email&#160;protected]</span></a>
+      </div>
     </div>
   </section>
 
-  <!-- CONTACT FORM SECTION (alongside Calendly above) -->
-  <section class="contact-form-section">
-    <div class="container">
-      <div class="form-header">
-        <div class="label label--accent">Or Send a Message</div>
-        <h2>Not ready to book?</h2>
-        <p>Write to me instead. I reply personally, usually within one business day.</p>
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <div class="footer-logo">RAIN<em>CLOUD</em></div>
       </div>
-      <form id="contactForm" class="contact-msg-form" action="https://formspree.io/f/xjglkdyp" method="POST" novalidate data-track="contact" data-cta-id="contact-form" data-cta-position="form" data-cluster="offer" data-persona="">
-        <div class="cf-row">
-          <label for="cname">Name</label>
-          <input type="text" id="cname" name="name" placeholder="First and last name" required autocomplete="name">
-        </div>
-        <div class="cf-row">
-          <label for="cemail">Work email</label>
-          <input type="email" id="cemail" name="email" placeholder="you@company.com" required autocomplete="email" aria-describedby="cemailError">
-          <p class="cf-field-error" id="cemailError" role="alert"></p>
-        </div>
-        <div class="cf-row">
-          <label for="ccompany">Company</label>
-          <input type="text" id="ccompany" name="company" placeholder="Company name" required autocomplete="organization">
-        </div>
-        <div class="cf-row">
-          <label for="crevenue">Company revenue</label>
-          <select id="crevenue" name="revenue" required>
-            <option value="" disabled selected>Select one&hellip;</option>
-            <option value="Under $1M">Under $1M</option>
-            <option value="$1M–$25M">$1M&ndash;$25M</option>
-            <option value="Over $25M">Over $25M</option>
-          </select>
-        </div>
-        <div class="cf-row">
-          <label for="cprompt">What&rsquo;s prompting this?</label>
-          <input type="text" id="cprompt" name="prompting" placeholder="One line is plenty" maxlength="200">
-        </div>
-        <div class="cf-row">
-          <label for="cmessage">Message</label>
-          <textarea id="cmessage" name="message" placeholder="Describe the problem in your own words" rows="5" required></textarea>
-        </div>
-        <input type="hidden" name="_subject" id="csubject" value="RAINCLOUD — website inquiry">
-        <button type="submit" class="cf-submit" id="cfSubmitBtn">
-          <span>Send Message</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </button>
-        <div class="cf-error" id="cfError"></div>
-      </form>
-      <div class="cf-success" id="cfSuccess">
-        <h3>Message sent.</h3>
-        <p>Thanks. I&rsquo;ll reply within one business day at the email address you provided.</p>
+      <div class="footer-right">
+        <ul class="footer-links">
+          <li><a href="/blog/">Resources</a></li>
+          <li><a href="/cdn-cgi/l/email-protection#e68e838a8a89a69488858a82c885898b"><span class="__cf_email__" data-cfemail="2c44494040436c5e424f4048024f4341">[email&#160;protected]</span></a></li>
+          <li><a href="https://rncld.com" target="_blank">rncld.com</a></li>
+        </ul>
       </div>
-    </div>
-  </section>
-  <!-- FOOTER -->
-  <footer class="sf">
-    <div class="container">
-      <div class="sf-top">
-        <div>
-          <div class="sf-logo">RAIN<em>CLOUD</em></div>
-          <p class="sf-tag">RAINCLOUD &mdash; a standing hour with an operator who has built the motion. Six clients at a time. Colin Dowling.</p>
-        </div>
-        <div class="sf-cols">
-          <div>
-            <div class="sf-h">Work with me</div>
-            <ul>
-              <li><a href="/scorecard/#teardown">Teardown</a></li>
-              <li><a href="/scorecard/">Scorecard</a></li>
-              <li><a href="/standing-hour/">The Standing Hour</a></li>
-              <li><a href="/standing-hour/#pricing">Pricing</a></li>
-            </ul>
-          </div>
-          <div>
-            <div class="sf-h">Read</div>
-            <ul>
-              <li><a href="/blog/">Articles</a></li>
-              <li><a href="/standing-hour/#faq">FAQ</a></li>
-              <li><a href="/about/">About</a></li>
-              <li><a href="/resources/100-point-gtm-framework.html">The 100-point framework</a></li>
-              <li><a href="/resources/benchmark-2026.html">2026 Benchmark Report</a></li>
-              <li><a href="/llms.txt">llms.txt</a></li>
-            </ul>
-          </div>
-          <div>
-            <div class="sf-h">Talk</div>
-            <ul>
-              <li><a href="https://calendly.com/30minutechat/20-minute-go-to-market-w-colin?utm_source=rncld&amp;utm_medium=site&amp;utm_campaign=contact&amp;utm_content=footer" target="_blank" rel="noopener" data-cta="footer" data-track="book_call" data-cta-id="book_call-footer" data-cta-position="footer" data-cluster="offer" data-persona="">Book</a></li>
-              <li><a href="/contact.html">Contact</a></li>
-              <li><a href="mailto:colin@rncld.com"><!--email_off-->colin@rncld.com<!--/email_off--></a></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-      <div class="sf-copy">&copy; 2026 RAINCLOUD. All rights reserved.</div>
     </div>
   </footer>
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
 
   <script>
-    // Nav scroll
     const nav = document.getElementById('nav');
-    if (nav) {
-      window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 60));
+    if (nav) window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 60));
+    const t = document.getElementById('navToggle'), l = document.getElementById('navLinks');
+    if (t && l) {
+      t.addEventListener('click', () => l.classList.toggle('open'));
+      l.querySelectorAll('a').forEach(a => a.addEventListener('click', () => l.classList.remove('open')));
     }
-
-
-    // ====================================================================
-    // Contact form → Formspree
-    // ====================================================================
-    const CONTACT_ENDPOINT = 'https://formspree.io/f/xjglkdyp';
-
-    const cForm = document.getElementById('contactForm');
-    const cSuccess = document.getElementById('cfSuccess');
-    const cError = document.getElementById('cfError');
-    const cBtn = document.getElementById('cfSubmitBtn');
-
-    function cfShowError(msg) { cError.textContent = msg; cError.classList.add('active'); }
-    function cfClearError() { cError.classList.remove('active'); cError.textContent = ''; }
-
-    // Free-mail domains are rejected on submit. Exact domain match for the
-    // listed hosts; country variants (yahoo.co.uk, outlook.fr, live.ca) match
-    // the second-level label of gmail, googlemail, outlook, hotmail, live,
-    // msn, yahoo and ymail. me.com, icloud.com and mac.com are exact only.
-    var FREE_MAIL_EXACT = {
-      'gmail.com': true, 'googlemail.com': true, 'outlook.com': true, 'hotmail.com': true,
-      'live.com': true, 'msn.com': true, 'yahoo.com': true, 'ymail.com': true,
-      'me.com': true, 'icloud.com': true, 'mac.com': true
-    };
-    var FREE_MAIL_SLD = {
-      gmail: true, googlemail: true, outlook: true, hotmail: true,
-      live: true, msn: true, yahoo: true, ymail: true
-    };
-    var CC_SECOND_LEVEL = { co: true, com: true, net: true, org: true, ac: true, gov: true, edu: true, or: true, ne: true, go: true };
-    var WORK_EMAIL_MSG = 'Please use your work email.';
-
-    function emailDomain(email) {
-      var at = email.lastIndexOf('@');
-      if (at < 0) return '';
-      return email.slice(at + 1).trim().toLowerCase().replace(/\.$/, '');
-    }
-
-    function secondLevelLabel(domain) {
-      var parts = domain.split('.').filter(Boolean);
-      if (parts.length < 2) return '';
-      var tld = parts[parts.length - 1];
-      var sld = parts[parts.length - 2];
-      if (tld.length === 2 && CC_SECOND_LEVEL[sld] && parts.length >= 3) return parts[parts.length - 3];
-      return sld;
-    }
-
-    function isFreeMail(email) {
-      var domain = emailDomain(email);
-      if (!domain) return false;
-      if (FREE_MAIL_EXACT[domain]) return true;
-      return !!FREE_MAIL_SLD[secondLevelLabel(domain)];
-    }
-
-    var cEmail = document.getElementById('cemail');
-    var cEmailError = document.getElementById('cemailError');
-
-    function cfClearEmailError() {
-      if (!cEmail || !cEmailError) return;
-      cEmail.removeAttribute('aria-invalid');
-      cEmail.setCustomValidity('');
-      cEmailError.textContent = '';
-    }
-
-    function cfShowEmailError() {
-      cEmail.setAttribute('aria-invalid', 'true');
-      cEmail.setCustomValidity(WORK_EMAIL_MSG);
-      cEmailError.textContent = WORK_EMAIL_MSG;
-    }
-
-    if (cEmail) cEmail.addEventListener('input', cfClearEmailError);
-
-    // first-touch source attribution: ?src= is stored once and never overwritten
-    (function(){ var s=new URLSearchParams(window.location.search).get('src'), st=null;
-      try { st=localStorage.getItem('rc_src'); if (s && !st) { localStorage.setItem('rc_src', s); st=s; } } catch(e){}
-      window.RC_SRC = st || s || ''; })();
-
-    if (cForm) {
-      cForm.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        cfClearError();
-
-        const name = cForm.name.value.trim();
-        const email = cForm.email.value.trim();
-        const company = cForm.company.value.trim();
-        const revenue = cForm.revenue.value;
-        const prompting = (cForm.prompting.value || '').trim();
-        const message = cForm.message.value.trim();
-
-        if (!name || !email || !company || !message) {
-          cfShowError('Please fill in all fields.');
-          return;
-        }
-        if (!revenue) {
-          cfShowError('Please choose your company revenue range.');
-          return;
-        }
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-          cfShowError('Please enter a valid email address.');
-          return;
-        }
-        if (isFreeMail(email)) {
-          cfClearError();
-          cfShowEmailError();
-          cEmail.focus();
-          return;
-        }
-        cfClearEmailError();
-
-        var subject = 'RAINCLOUD — ' + name + ' — ' + email;
-        var subjectInput = document.getElementById('csubject');
-        if (subjectInput) subjectInput.value = subject;
-
-        cBtn.disabled = true;
-        cBtn.querySelector('span').textContent = 'Sending…';
-
-        try {
-          const res = await fetch(CONTACT_ENDPOINT, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-            // This form shares a Formspree inbox with the other properties, so
-            // every RAINCLOUD submission is stamped with property / site / source
-            // and a prefixed subject line to stay identifiable at a glance.
-            body: JSON.stringify({
-              name, email, company, revenue, prompting, message,
-              src: window.RC_SRC || '',
-              _subject: subject,
-              property: 'RAINCLOUD',
-              site: 'rncld.com',
-              source: 'raincloud-contact-page',
-              page_url: window.location.href
-            })
-          });
-
-          if (res.ok) {
-            cForm.style.display = 'none';
-            cSuccess.classList.add('active');
-            if (typeof gtag === 'function') {
-              if (window.rcTrack) rcTrack('contact_form_submit', cForm);
-            }
-          } else {
-            const data = await res.json().catch(() => ({}));
-            cfShowError(data?.error || 'Something went wrong. Please try again or email colin@rncld.com directly.');
-            cBtn.disabled = false;
-            cBtn.querySelector('span').textContent = 'Send Message';
-          }
-        } catch (err) {
-          cfShowError('Network error. Please try again or email colin@rncld.com directly.');
-          cBtn.disabled = false;
-          cBtn.querySelector('span').textContent = 'Send Message';
-        }
-      });
+    const revealEls = document.querySelectorAll('.reveal');
+    if (revealEls.length) {
+      const revealObs = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+      }, { threshold: 0.1 });
+      revealEls.forEach(el => revealObs.observe(el));
     }
   </script>
-
 </body>
 </html>
