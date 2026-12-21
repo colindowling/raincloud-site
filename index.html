@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script>document.documentElement.classList.add('js');</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- Google Analytics (GA4) -->
@@ -229,16 +230,67 @@ footer { border-top: 1px solid var(--border-subtle); padding: 40px 0; }
     @keyframes blink { 50% { border-color: transparent; } }
     .hero-sub {
       font-size: clamp(0.95rem, 1.2vw, 1.08rem); line-height: 1.7; margin-bottom: 40px;
-      max-width: 540px; opacity: 0; animation: fadeUp 0.7s var(--ease-out) 0.5s forwards;
+      max-width: 620px; opacity: 0; animation: fadeUp 0.7s var(--ease-out) 0.5s forwards;
     }
     .hero-cta { opacity: 0; animation: fadeUp 0.7s var(--ease-out) 0.65s forwards; }
-    .hero-stats {
-      display: flex; gap: 48px; margin-top: 72px; padding-top: 32px;
-      border-top: 1px solid var(--border-subtle);
-      opacity: 0; animation: fadeUp 0.7s var(--ease-out) 0.8s forwards;
+
+    /* DEAL SIGNALS */
+    .signals { padding-top: clamp(72px, 10vh, 120px); scroll-margin-top: 80px; }
+    .signals .section-header p { max-width: 760px; }
+    .signal-lead {
+      border: 1px solid var(--border-subtle); background: var(--bg-card);
+      padding: clamp(28px, 3.5vw, 44px); margin-bottom: 1px;
+      border-left: 3px solid var(--accent-blue);
     }
-    .hero-stat .num { font-family: var(--font-heading); font-size: 2rem; font-weight: 200; letter-spacing: -0.02em; }
-    .hero-stat .desc { font-size: 0.75rem; color: var(--text-tertiary); margin-top: 2px; }
+    .signal-lead h3 { margin-bottom: 8px; font-size: clamp(1.15rem, 1.7vw, 1.4rem); }
+    .signal-lead p { font-size: 0.9rem; line-height: 1.7; max-width: 720px; }
+    .signal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border-subtle); }
+    .signal-card { background: var(--bg-primary); padding: clamp(28px, 3.5vw, 44px); transition: background 0.3s ease; }
+    .signal-card:hover { background: var(--bg-tertiary); }
+    .signal-card h3 { margin-bottom: 8px; font-size: 1.1rem; }
+    .signal-card p { font-size: 0.85rem; line-height: 1.65; }
+    .signal-card.reveal:nth-child(1) { transition-delay: 0s; }
+    .signal-card.reveal:nth-child(2) { transition-delay: 0.12s; }
+    .signal-card.reveal:nth-child(3) { transition-delay: 0.24s; }
+    .signal-card.reveal:nth-child(4) { transition-delay: 0.36s; }
+
+    /* CLIENT LOGOS */
+    .clients {
+      padding: clamp(56px, 8vh, 96px) 0;
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      background: var(--bg-secondary);
+      scroll-margin-top: 80px;
+    }
+    .clients-heading {
+      font-size: clamp(1.15rem, 2vw, 1.45rem); font-weight: 300;
+      text-align: center; max-width: 28ch; margin: 0 auto;
+    }
+    .client-logos {
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px 12px; list-style: none; margin: clamp(32px, 4vh, 48px) 0 0;
+    }
+    .client-logo {
+      display: flex; align-items: center; justify-content: center;
+      min-height: 84px; padding: 16px 12px;
+    }
+    .client-logo img {
+      width: auto; height: auto; max-width: min(148px, 86%); max-height: 40px;
+      object-fit: contain; filter: brightness(0) invert(1); opacity: 0.82;
+    }
+    .client-logo img.logo-tall { max-height: 58px; max-width: min(104px, 74%); }
+    .logo-reveal { opacity: 1; transform: none; }
+    .js .logo-reveal {
+      opacity: 0; transform: translateY(18px);
+      transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+      transition-delay: calc(var(--stagger, 0) * 55ms);
+    }
+    .js .logo-reveal.is-visible { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .js .logo-reveal, .js .logo-reveal.is-visible {
+        opacity: 1; transform: none; transition: none;
+      }
+    }
 
     /* QUOTE BANNER */
     .quote-banner {
@@ -445,15 +497,17 @@ footer { border-top: 1px solid var(--border-subtle); padding: 40px 0; }
       .case-metrics { border-left: none; border-top: 1px solid var(--border-subtle); }
       .del-card { grid-template-columns: 1fr; }
       .del-img .img-placeholder { min-height: 220px; }
+      .client-logos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
     @media (max-width: 768px) {
-      .hero-stats { flex-direction: column; gap: 20px; }
-      .problem-grid, .diff-grid { grid-template-columns: 1fr; }
+      .problem-grid, .diff-grid, .signal-grid { grid-template-columns: 1fr; }
       .process-row { grid-template-columns: 1fr; }
       .founder-row { grid-template-columns: 1fr; }
       .founder-photo { max-width: 180px; }
       .del-card { position: relative; top: 0 !important; grid-template-columns: 1fr; min-height: auto; }
       .image-band { height: 200px; }
+      .client-logos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .client-logo { min-height: 72px; }
     }
   </style>
 </head>
@@ -505,20 +559,76 @@ footer { border-top: 1px solid var(--border-subtle); padding: 40px 0; }
         <span class="line1"><span class="typewriter" id="type1"></span></span><br>
         <span class="line2 thin"><span class="typewriter" id="type2"></span></span>
       </h1>
-      <p class="hero-sub">RAINCLOUD analyzes your call recordings, CRM data, and deal history over time and at scale — then delivers the competitive intelligence your revenue team needs to win more deals.<br><br>No dashboards. No new logins. Just answers.</p>
+      <p class="hero-sub">Your calls and CRM show what happened. 100+ outside sources help show why. RAINCLOUD connects the two so your team can win more deals.</p>
       <div class="hero-cta">
         <a href="/contact.html" class="btn btn--primary">
           <span>Improve Your Close Rate by 10% in 30 Days</span>
           <svg class="btn-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
       </div>
-      <div class="hero-stats">
-        <div class="hero-stat"><div class="num">500+</div><div class="desc">Calls analyzed per customer, per quarter</div></div>
-        <div class="hero-stat"><div class="num">&lt;30</div><div class="desc">Avg. days to first measurable lift</div></div>
-        <div class="hero-stat"><div class="num">+23pt</div><div class="desc">Avg. competitive win rate improvement</div></div>
+    </div>
+  </section>
+
+  <!-- DEAL SIGNALS -->
+  <section class="signals" id="signals">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2>What's happening inside your deals, and what's moving them from outside</h2>
+        <p>RAINCLOUD reads your call recordings, CRM data and deal history over time and at scale, then sets them against 100+ external sources, from competitor positioning and pricing to analyst coverage. You see where your story breaks down, where deals stall, and what's shaping your buyers' decisions before and during your funnel.</p>
+      </div>
+      <div class="signal-lead reveal">
+        <h3>Message gap.</h3>
+        <p>What marketing says, what sales says on calls, and what buyers repeat back. We show where the three part ways.</p>
+      </div>
+      <div class="signal-grid">
+        <div class="signal-card reveal">
+          <h3>Stall points.</h3>
+          <p>Where deals slow down, and which proof, content or conversation gets them moving again.</p>
+        </div>
+        <div class="signal-card reveal">
+          <h3>Before the funnel.</h3>
+          <p>The competitor claims, pricing moves, analyst opinions and peer reviews that frame your buyer's thinking before they ever talk to you.</p>
+        </div>
+        <div class="signal-card reveal">
+          <h3>Inside the funnel.</h3>
+          <p>The launches, discounts, leadership changes and counter-messaging that land while your deal is open.</p>
+        </div>
+        <div class="signal-card reveal">
+          <h3>What to do about it.</h3>
+          <p>Each finding comes with a fix, an owner and the deals it affects.</p>
+        </div>
       </div>
     </div>
   </section>
+
+  <!-- CLIENT LOGOS -->
+  <section class="clients" id="clients" aria-labelledby="clients-heading">
+    <div class="container">
+      <h2 class="clients-heading" id="clients-heading">Proud to have helped the following companies grow.</h2>
+      <ul class="client-logos">
+        <li class="client-logo logo-reveal" style="--stagger: 0"><img src="assets/logos/agent-press.png" alt="Agent Press"></li>
+        <li class="client-logo logo-reveal" style="--stagger: 1"><img class="logo-tall" src="assets/logos/1905-new-media.png" alt="1905 New Media"></li>
+        <li class="client-logo logo-reveal" style="--stagger: 2"><img src="assets/logos/connectria.png" alt="Connectria"></li>
+        <li class="client-logo logo-reveal" style="--stagger: 3"><img src="assets/logos/critical-start.png" alt="Critical Start"></li>
+        <li class="client-logo logo-reveal" style="--stagger: 4"><img src="assets/logos/liquid-web.png" alt="Liquid Web"></li>
+        <li class="client-logo logo-reveal" style="--stagger: 5"><img class="logo-tall" src="assets/logos/axxys.png" alt="Axxys Technologies"></li>
+        <li class="client-logo logo-reveal" style="--stagger: 6"><img src="assets/logos/bidbuddy.png" alt="BidBuddy"></li>
+        <li class="client-logo logo-reveal" style="--stagger: 7"><img class="logo-tall" src="assets/logos/healthicity.png" alt="Healthicity"></li>
+        <li class="client-logo logo-reveal" style="--stagger: 8"><img src="assets/logos/selectview-data.png" alt="SelectView Data"></li>
+        <li class="client-logo logo-reveal" style="--stagger: 9"><img src="assets/logos/dyad.png" alt="Dyad"></li>
+        <li class="client-logo logo-reveal" style="--stagger: 10"><img src="assets/logos/livedata.png" alt="LiveData"></li>
+        <li class="client-logo logo-reveal" style="--stagger: 11"><img src="assets/logos/tools-group.png" alt="Tools Group"></li>
+        <li class="client-logo logo-reveal" style="--stagger: 12"><img src="assets/logos/split.png" alt="Split"></li>
+        <li class="client-logo logo-reveal" style="--stagger: 13"><img src="assets/logos/silvertree.png" alt="SilverTree"></li>
+        <li class="client-logo logo-reveal" style="--stagger: 14"><img src="assets/logos/pathlock.png" alt="Pathlock"></li>
+      </ul>
+    </div>
+  </section>
+  <noscript>
+    <style>
+      .logo-reveal { opacity: 1 !important; transform: none !important; }
+    </style>
+  </noscript>
 
   <!-- QUOTE BANNER -->
   <div class="quote-banner reveal">
@@ -823,6 +933,23 @@ footer { border-top: 1px solid var(--border-subtle); padding: 40px 0; }
       });
     }, { threshold: 0.1 });
     revealEls.forEach(el => revealObs.observe(el));
+
+    // Client logos: staggered scroll reveal, with reduced-motion and no-observer fallbacks
+    const logoEls = document.querySelectorAll('.logo-reveal');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      logoEls.forEach(el => el.classList.add('is-visible'));
+    } else {
+      const logoObs = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            logoObs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.18, rootMargin: '0px 0px -24px 0px' });
+      logoEls.forEach(el => logoObs.observe(el));
+    }
 
   </script>
 </body>
