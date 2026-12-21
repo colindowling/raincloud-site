@@ -233,6 +233,11 @@ footer { border-top: 1px solid var(--border-subtle); padding: 40px 0; }
       max-width: 620px; opacity: 0; animation: fadeUp 0.7s var(--ease-out) 0.5s forwards;
     }
     .hero-cta { opacity: 0; animation: fadeUp 0.7s var(--ease-out) 0.65s forwards; }
+    .hero-trust {
+      margin-top: 18px; font-family: var(--font-heading); font-size: clamp(0.82rem, 1.1vw, 0.95rem);
+      font-weight: 400; letter-spacing: 0.02em; color: var(--text-primary);
+      opacity: 0; animation: fadeUp 0.7s var(--ease-out) 0.8s forwards;
+    }
 
     /* DEAL SIGNALS */
     .signals { padding-top: clamp(72px, 10vh, 120px); scroll-margin-top: 80px; }
@@ -253,6 +258,29 @@ footer { border-top: 1px solid var(--border-subtle); padding: 40px 0; }
     .signal-card.reveal:nth-child(2) { transition-delay: 0.12s; }
     .signal-card.reveal:nth-child(3) { transition-delay: 0.24s; }
     .signal-card.reveal:nth-child(4) { transition-delay: 0.36s; }
+
+    /* EXISTING STACK ROI */
+    .stack-roi {
+      padding: clamp(48px, 7vh, 80px) 0;
+      border-top: 1px solid var(--border-subtle);
+      background: var(--bg-secondary);
+      scroll-margin-top: 80px;
+    }
+    .stack-roi-inner {
+      display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr);
+      gap: clamp(24px, 4vw, 56px); align-items: start;
+      border: 1px solid var(--border-subtle); background: var(--bg-card);
+      padding: clamp(28px, 3.5vw, 44px); border-left: 3px solid var(--accent-blue);
+    }
+    .stack-roi h2 { font-size: clamp(1.35rem, 2.2vw, 1.8rem); max-width: 18ch; }
+    .stack-roi p { max-width: none; font-size: 0.92rem; line-height: 1.7; }
+    .stack-roi .tools {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px;
+    }
+    .stack-roi .tool {
+      font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 6px 12px; border: 1px solid var(--border-medium); color: var(--text-secondary);
+    }
 
     /* CLIENT LOGOS */
     .clients {
@@ -498,6 +526,7 @@ footer { border-top: 1px solid var(--border-subtle); padding: 40px 0; }
       .del-card { grid-template-columns: 1fr; }
       .del-img .img-placeholder { min-height: 220px; }
       .client-logos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .stack-roi-inner { grid-template-columns: 1fr; }
     }
     @media (max-width: 768px) {
       .problem-grid, .diff-grid, .signal-grid { grid-template-columns: 1fr; }
@@ -565,6 +594,7 @@ footer { border-top: 1px solid var(--border-subtle); padding: 40px 0; }
           <span>Improve Your Close Rate by 10% in 30 Days</span>
           <svg class="btn-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
+        <p class="hero-trust">Diagnosed personally by a 4x VP of Sales.</p>
       </div>
     </div>
   </section>
@@ -596,6 +626,27 @@ footer { border-top: 1px solid var(--border-subtle); padding: 40px 0; }
         <div class="signal-card reveal">
           <h3>What to do about it.</h3>
           <p>Each finding comes with a fix, an owner and the deals it affects.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXISTING STACK ROI -->
+  <section class="stack-roi" id="stack-roi" aria-labelledby="stack-roi-heading">
+    <div class="container">
+      <div class="stack-roi-inner reveal">
+        <div>
+          <div class="label label--accent" style="margin-bottom: 14px;">Existing stack</div>
+          <h2 id="stack-roi-heading">Better ROI on the tools you already pay for.</h2>
+        </div>
+        <div>
+          <p>RAINCLOUD does not replace your stack. It improves the return on the tools you already invested in. You are already paying for call recordings and CRM. RAINCLOUD turns that data, plus 100+ external signals, into measurable close-rate lift — without rip-and-replace, and without another dashboard for reps to learn.</p>
+          <div class="tools" aria-label="Works with existing tools">
+            <span class="tool">Salesforce</span>
+            <span class="tool">HubSpot</span>
+            <span class="tool">Gong</span>
+            <span class="tool">Clari</span>
+          </div>
         </div>
       </div>
     </div>
